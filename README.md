@@ -1,4 +1,4 @@
-# Arylic Up2Stream AMP 2.1 — UPnP Radio Metadata Firmware Fix
+# Arylic Up2Stream AMP 2.1 / Linkplay A31 — UPnP/DLNA Radio Metadata Firmware Fix
 
 ## Affected Hardware and Firmware
 
@@ -10,7 +10,7 @@
 ## Problem
 
 The existing firmware has limited support for dynamic
-internet radio metadata over UPnP.
+internet radio metadata over UPnP/DLNA.
 
 When streaming internet radio, the firmware's native
 metadata update function (`SetMedadata()`) updates only
@@ -22,9 +22,14 @@ Consequently, UPnP control applications may continue
 displaying the original station name rather than the
 current artist, song title and artwork.
 
+Common symptoms include missing song titles, missing artist
+information, missing album artwork and now-playing metadata
+that does not update when the radio station changes songs.
+
 Additionally, the native metadata parser supports
 specialized iHeart metadata but does not properly
-recognize standard ICY `StreamTitle` metadata.
+recognize standard ICY `StreamTitle` metadata used by
+many Icecast and SHOUTcast internet radio streams.
 
 ## Solution
 
@@ -52,7 +57,10 @@ interrupting audio playback.
 
 ## Benefits
 
-- Improved compatibility with UPnP control applications.
+- Improved compatibility with UPnP/DLNA control applications,
+  including Hi-Fi Cast, with potential benefits for BubbleUPnP,
+  mconnect Player, USB Audio Player PRO (UAPP), foobar2000,
+  and other compatible UPnP/DLNA players and controllers.
 - Automatic artist and song title updates.
 - Preservation of existing iHeart artwork support.
 - Support for standard ICY radio metadata.
@@ -77,8 +85,12 @@ modifications.
 ## Recommended Firmware Installation Method
 
 The recommended installation utility is **updateTool v1.18**
-(`updateTool.exe`), available through the community firmware
-discussion linked below.
+(`updateTool.exe`).
+
+**[Download updateTool v1.18.zip](https://drive.google.com/file/d/16b-o3TUj3oYi0pnYFdJDE8OI3pbU40TI/view?usp=drive_link)**
+
+This download is referenced in the original Arylic community
+firmware discussion linked below.
 
 This utility was successfully used to install both the
 community-repacked firmware and the modified metadata firmware.
@@ -115,10 +127,24 @@ unchanged.
 Album metadata and compatibility with additional UPnP
 applications have not yet been independently tested.
 
+## Firmware Reproduction
+
+The modified firmware can be reproduced from the compatible
+community firmware using the supplied Python scripts and
+standard SquashFS tools.
+
+- [Technical documentation and build instructions](TECHNICAL.md)
+- [Automatic controller patch](patch_controller.py)
+- [Automatic firmware builder](build_firmware.py)
+
+The automated build has been tested to reproduce the successful
+modified firmware byte-for-byte.
+
 ## Firmware Distribution
 
-This repository currently provides technical documentation
-only. Proprietary firmware binaries are not distributed.
+This repository provides technical documentation, a binary
+patching script and a firmware reconstruction utility.
+Complete proprietary firmware binaries are not distributed.
 
 ## Community Firmware Reference
 
