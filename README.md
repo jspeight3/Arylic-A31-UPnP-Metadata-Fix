@@ -74,6 +74,38 @@ the device firmware, other UPnP applications may also
 benefit without requiring application-specific
 modifications.
 
+## Recommended Firmware Installation Method
+
+The recommended installation utility is **updateTool v1.18**
+(`updateTool.exe`), available through the community firmware
+discussion linked below.
+
+This utility was successfully used to install both the
+community-repacked firmware and the modified metadata firmware.
+
+### Installation Procedure
+
+1. Confirm that the hardware and firmware image are compatible.
+2. Connect the computer and audio device to the same local network.
+3. Stop audio playback.
+4. Launch `updateTool.exe`.
+5. Select the target audio device.
+6. Select the appropriate firmware BIN file.
+7. Start the firmware update.
+8. Wait for the utility to report successful completion.
+9. Allow the device to reboot.
+10. Verify audio playback and dynamic metadata functionality.
+
+Do not disconnect power or interrupt the firmware update.
+
+The browser-based manual firmware update method was
+unsuccessful during testing. updateTool v1.18 completed
+the installation successfully and is therefore the
+recommended method for this hardware and firmware.
+
+Retain a compatible recovery firmware image before
+installing modified firmware.
+
 ## Known Limitations
 
 Dynamic metadata functionality is currently verified
